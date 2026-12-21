@@ -2327,8 +2327,8 @@ function pickerHTML(prefix,idx,label){
   return '<div style="position:relative;">'
    +'<input type="text" id="'+prefix+'-search-'+idx+'" value="'+escAttr(label)+'" placeholder="Search name or JO number..." autocomplete="off" '
    +'onfocus="this.select();pickerOpen(\''+prefix+'\','+idx+',true)" oninput="pickerOpen(\''+prefix+'\','+idx+',false)" onblur="setTimeout(function(){pickerClose(\''+prefix+'\','+idx+')},250)" '
-   +'style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--beige);outline:none;">'
-   +'<div id="'+prefix+'-list-'+idx+'" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:60;max-height:240px;overflow:auto;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.15);margin-top:2px;"></div>'
+   +'style="width:100%;border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-size:14px;background:var(--beige);outline:none;">'
+   +'<div id="'+prefix+'-list-'+idx+'" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:60;max-height:320px;overflow:auto;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.15);margin-top:2px;"></div>'
    +'</div>';
 }
 function pickerOpen(prefix,idx,showAll){
@@ -2350,7 +2350,7 @@ function pickerOpen(prefix,idx,showAll){
   list.innerHTML=matches.slice(0,40).map(i=>{
     const e=_pickerEntries[i];
     const stockTxt=e.q<=0?'<span style="color:#C0392B;"> \u2014 OUT OF STOCK</span>':'<span style="color:var(--text-light);"> \u2014 '+e.q+' in stock</span>';
-    return '<div onclick="pickerChoose(\''+prefix+'\','+idx+','+i+')" style="padding:9px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--beige-mid);">'+escAttr(e.label)+stockTxt+'</div>';
+    return '<div onclick="pickerChoose(\''+prefix+'\','+idx+','+i+')" style="padding:12px 14px;font-size:14px;line-height:1.35;cursor:pointer;border-bottom:1px solid var(--beige-mid);">'+escAttr(e.label)+stockTxt+'</div>';
   }).join('');
   list.style.display='block';
 }
@@ -2386,8 +2386,8 @@ function discountRowHTML(prefix,idx,val,type,onchg){
 
 function createLineItemRow(idx,item='',color='',orderRef='',qty=1,price=0,dval=0,dtype='pct'){
   return'<div class="line-item-row" id="li-'+idx+'" style="padding:8px 0;border-bottom:1px solid var(--beige-mid);">'
-    +'<div style="display:grid;grid-template-columns:2fr 80px 120px 100px 32px;gap:8px;align-items:center;">'
     +pickerHTML('li',idx,pickerLabelFor(item,color,orderRef))
+    +'<div style="display:grid;grid-template-columns:80px 1fr 1fr 32px;gap:8px;align-items:center;margin-top:8px;">'
     +'<input type="number" id="li-qty-'+idx+'" value="'+qty+'" min="1" onchange="recalcInvoice()" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--beige);outline:none;text-align:center;">'
     +'<input type="number" id="li-price-'+idx+'" value="'+(price||'')+'" step="0.01" onchange="recalcInvoice()" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--beige);outline:none;">'
     +'<div id="li-sub-'+idx+'" style="font-size:12px;font-weight:500;color:#33412F;text-align:right;">XCG 0.00</div>'
@@ -2614,8 +2614,8 @@ function renderEditLineItems(){
   container.innerHTML=editLineItems.map(function(li,idx){
     const gross=(li.qty||1)*(li.unit_price||0);
     return'<div style="padding:8px 0;border-bottom:1px solid var(--beige-mid);">'
-      +'<div style="display:grid;grid-template-columns:1fr 60px 90px 70px 32px;gap:6px;align-items:center;">'
       +pickerHTML('eli',idx,pickerLabelFor(li.item,li.item_color,li.order_ref))
+      +'<div style="display:grid;grid-template-columns:70px 1fr 1fr 32px;gap:8px;align-items:center;margin-top:8px;">'
       +'<input type="number" id="eli-qty-'+idx+'" value="'+(li.qty||1)+'" min="1" onchange="recalcEditInvoice()" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--beige);outline:none;text-align:center;">'
       +'<input type="number" id="eli-price-'+idx+'" value="'+(li.unit_price||0)+'" step="0.01" onchange="recalcEditInvoice()" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--beige);outline:none;">'
       +'<div id="eli-sub-'+idx+'" style="font-size:12px;font-weight:500;color:#33412F;text-align:right;">XCG '+gross.toFixed(2)+'</div>'
