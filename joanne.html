@@ -1220,6 +1220,7 @@ async function loadCustomers(){
 
 function populateCustomerDropdown(){
   const sel=document.getElementById('s_customer_select');
+  if(!sel)return;
   const cur=sel.value;
   sel.innerHTML='<option value="">&#8212; Choose customer &#8212;</option>';
   customers.forEach(c=>{
@@ -1728,6 +1729,7 @@ async function saveEditCustomer(){
 // ============================================================
 function populateSaleItemDropdown(){
   const sel=document.getElementById('s_item_select');
+  if(!sel)return;
   const cur=sel.value;
   const {stock}=buildInventory();
   if(!sel)return;
@@ -2437,10 +2439,8 @@ async function addInvoice(){
       await sbInsert('invoice_items',{invoice_id:newInv.id,item:li.item,item_color:li.color,order_ref:li.orderRef,qty:li.qty,unit_price:li.price,subtotal:li.qty*li.price});
     }
     // reload to get full data
-    await loadSales();
-    populateSaleItemDropdown();
-    renderCustomers();
-    clearInvoiceForm();
+    try{await loadSales();}catch(e2){console.log('loadSales',e2);}
+    [populateSaleItemDropdown,renderCustomers,clearInvoiceForm,renderSales,renderInventory,renderOverview,renderMonthly].forEach(fn=>{try{if(typeof fn==='function')fn();}catch(e2){console.log('refresh',e2);}});
     setSyncStatus('synced','Synced');
   }catch(e){setSyncStatus('error','Save failed');alert('Could not save: '+e.message);}
 }
@@ -2610,9 +2610,10 @@ async function saveEditInvoice(){
     for(const li of editLineItems){
       await sbInsert('invoice_items',{invoice_id:editingInvoiceId,item:li.item,item_color:li.item_color||'',order_ref:li.order_ref||'',qty:li.qty,unit_price:li.unit_price,subtotal:li.qty*li.unit_price});
     }
-    await loadSales();
-    populateSaleItemDropdown();renderCustomers();
-    closeModal('edit-invoice-modal');setSyncStatus('synced','Synced');
+    try{await loadSales();}catch(e2){console.log('loadSales',e2);}
+    closeModal('edit-invoice-modal');
+    [populateSaleItemDropdown,renderCustomers,renderSales,renderInventory,renderOverview,renderMonthly].forEach(fn=>{try{if(typeof fn==='function')fn();}catch(e2){console.log('refresh',e2);}});
+    setSyncStatus('synced','Synced');
   }catch(e){setSyncStatus('error','Save failed');alert('Could not save: '+e.message);}
 }
 
